@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnkiCardLink"
+  short_description: "查阅并编写 AnkiCardLink 单选、多选、正反面和填空卡片的 Markdown 格式"
+  default_prompt: "使用 $ankicardlink 将我提供的内容整理为符合插件语法的 Markdown 卡片。"
