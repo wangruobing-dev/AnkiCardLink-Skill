@@ -1,5 +1,7 @@
 # AnkiCardLink Skill
 
+**Skill 1.0.0** · [最新正式版](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases/latest) · [版本记录](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases)
+
 用于查阅和编写 Anki Card Link 插件兼容的 Obsidian Markdown 卡片，收录单行／多行正反面、单选、多选、填空和多段填空区域。格式依据插件 1.6.9；它不是 Obsidian 插件本体，也不会连接或修改 Anki。
 
 ## 选择 Agent 和安装位置
@@ -40,7 +42,7 @@ pwsh -NoProfile -File ./scripts/install.ps1 -SkillsDir $skillsDir
 
 ### 手动安装或使用其他 Agent
 
-[下载最新版 ZIP](https://github.com/wangruobing-dev/AnkiCardLink-Skill/archive/refs/heads/main.zip) 并解压，将 `skills/ankicardlink` 整个文件夹复制到表中对应的根目录。其他支持 Agent Skills 的工具按其文档选择技能根目录。无需复制仓库外层目录或运行脚本。
+[下载 1.0.0 ZIP](https://github.com/wangruobing-dev/AnkiCardLink-Skill/archive/refs/tags/v1.0.0.zip) 并解压，将 `skills/ankicardlink` 整个文件夹复制到表中对应的根目录。其他支持 Agent Skills 的工具按其文档选择技能根目录。无需复制仓库外层目录或运行脚本。
 
 若工具不支持技能发现，可上传 [SKILL.md](skills/ankicardlink/SKILL.md) 或粘贴其内容，在当前对话中要求“请按这份规范整理下面的卡片”。新对话可能需要重新提供文件。
 
@@ -72,7 +74,19 @@ Java 源文件的扩展名是什么？【B】
 
 ## 更新
 
-### Git 安装
+### 对话更新（推荐）
+
+在已加载本技能的 Agent 中发送下面任一句。Codex 可在句首加 `$ankicardlink`，Claude Code 可用 `/ankicardlink`，YOLO 可先选中本技能再发送。
+
+| 目的 | 发送给 Agent 的内容 |
+| --- | --- |
+| 查看本地版本 | 告诉我 ankicardlink 的本地 Skill 版本。 |
+| 只读检查 | 检查 ankicardlink 有没有新版本，列出变化。 |
+| 更新当前副本 | 把当前 Agent 的 ankicardlink 更新到最新正式版。 |
+
+Skill 按 GitHub Release 标签独立编号，例如 `v1.0.0`。插件版本 1.6.9 仅表示制卡格式的适配依据。日常使用不联网检查。检查更新需要网络，执行更新还需要文件读写权限。Agent 按 [技能指引](skills/ankicardlink/SKILL.md#对话触发更新) 比较版本，只有发现更高正式版才备份、安装和校验。新开对话后可再次查询版本。
+
+### Git 安装（跟踪分支，可能包含未发布改动）
 
 在仓库根目录执行对应的一行。每个独立安装的目录都要更新一次，共用目录只需更新一次。
 
@@ -89,7 +103,7 @@ pwsh -NoProfile -File ./scripts/update.ps1 -SkillsDir "$HOME/.config/opencode/sk
 
 ### ZIP 或手动安装
 
-重新下载并解压最新版，先备份原来的 `ankicardlink` 文件夹，再将新版文件复制到原位置。也可在解压后的目录中重新运行安装脚本。依靠附件使用时，重新上传最新的 `SKILL.md`。更新后新建对话，用上面的例题复查。
+从[最新正式版](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases/latest) 下载并解压 Source code (zip)，先备份原来的 `ankicardlink` 文件夹，再将新版文件复制到原位置。也可在解压后的目录中重新运行安装脚本。依靠附件使用时，重新上传最新的 `SKILL.md`。更新后新建对话，用上面的例题复查。
 
 ### 脚本备份与恢复
 
@@ -109,5 +123,5 @@ Copy-Item -LiteralPath (Join-Path $backupDir 'agents/openai.yaml') -Destination 
 - 开发源文件位于 `skills/ankicardlink`，各 Agent 的安装目录是部署副本；在仓库修改和校验后运行安装脚本。
 - 保持目录名称、frontmatter 的 `name: ankicardlink` 和 Codex 的 `$ankicardlink` 调用方式不变，使用户可以原位更新。
 - 新增格式前核对对应插件版本的文档与解析器；保留仍受支持的旧格式。改变原有规则时，在文档中写明所需插件版本。
-- 仓库只包含格式知识和维护脚本，不上传机器配置、用户笔记、Anki 数据或密钥。
+- 仓库包含制卡规则、更新指引和维护脚本，不上传机器配置、用户笔记、Anki 数据或密钥。
 - 推送 GitHub 后，克隆用户即可按上述方式获取后续更新；本仓库不自动联网或后台更新。

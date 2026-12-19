@@ -1,13 +1,16 @@
 ---
 name: ankicardlink
-description: 查阅 AnkiCardLink 卡片格式，或将用户提供的内容整理为兼容插件的 Obsidian Markdown 单选、多选、正反面和填空卡片时使用。
+description: 检查或更新 ankicardlink 技能，查阅 AnkiCardLink 卡片格式，或将用户提供的内容整理为兼容插件的 Obsidian Markdown 单选、多选、正反面和填空卡片时使用。
 ---
 
 # AnkiCardLink
 
+- Skill 版本：1.0.0
+- [GitHub 仓库](https://github.com/wangruobing-dev/AnkiCardLink-Skill) · [最新正式版](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases/latest)
+
 本文记录 Anki Card Link 1.6.9 的常用卡片格式。回答格式问题时给出相关规则；整理卡片时输出可复制到 Obsidian 的 Markdown，保留用户提供的事实与答案。信息不足以确定答案或题型时先询问，不编造答案。
 
-只处理格式说明和用户要求的卡片整理。本文不包含同步、发布、部署或操作 Anki 的流程。示例为同步前的源 Markdown，不包含插件自动生成的 UID、noteId 或 Anki 按钮；不要伪造这些数据，整理已有笔记时保留真实链接。
+本文不包含同步、发布、部署或操作 Anki 的流程。示例为同步前的源 Markdown，不包含插件自动生成的 UID、noteId 或 Anki 按钮；不要伪造这些数据，整理已有笔记时保留真实链接。
 
 ## 单行正反面
 
@@ -137,3 +140,14 @@ Java 的源文件扩展名是 {{c1::.java}}。
 - Basic 卡片的空行是否意外切断问题或答案。
 - 多张填空笔记是否使用区域分隔标记；同一笔记内的填空编号是否符合用户希望的隐藏分组。
 - 示例不含伪造的 Anki 链接；不要把题型说明文字放入可复制的卡片正文。
+
+## 对话触发更新
+
+日常制卡和询问本地版本时不联网。仅在用户要求检查或更新本技能时执行以下步骤。不要更新 Obsidian 插件或改动用户笔记。
+
+1. 读取目标安装目录中的 SKILL.md，以“Skill 版本”为准。默认只处理当前 Agent 的副本。目标不明确时先询问。
+2. 查询 https://api.github.com/repos/wangruobing-dev/AnkiCardLink-Skill/releases/latest 。仅接受正式发布的 `v主版本.次版本.修订号` 标签，按三段整数比较。查询失败或版本无法识别时说明原因，停止写入。
+3. **检查更新**只报告本地版本、远端版本、发布摘要和链接，不写文件。版本相同或本地更高时不重装、不降级。
+4. **执行更新**仅限用户明确要求更新且远端版本更高时。下载该正式版的 zipball_url 到临时目录，核对解压后的 skills/ankicardlink/SKILL.md 中的名称和版本与发布标签一致，确认 agents/openai.yaml 存在。不要使用 main 分支替代正式版。
+5. 有 PowerShell 时在解压后的仓库根目录运行 `pwsh -NoProfile -File ./scripts/install.ps1 -SkillsDir "<目标 ankicardlink 的父目录>"`，由脚本备份并校验。没有 PowerShell 时，先将原技能目录完整备份到技能扫描范围外，再仅替换上述两个文件。遇到链接目录、权限不足或备份失败时停止，不绕过限制。
+6. 对比两个安装文件与发布副本的 SHA-256。失败时从备份恢复并核实结果，报告异常。成功后报告版本变化、安装和备份路径，提示新开对话加载。
