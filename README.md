@@ -1,8 +1,10 @@
 # AnkiCardLink Skill
 
-**Skill 1.0.0** · [最新正式版](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases/latest) · [版本记录](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases)
+**Skill 1.1.0** · [最新正式版](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases/latest) · [版本记录](https://github.com/wangruobing-dev/AnkiCardLink-Skill/releases)
 
-用于查阅和编写 Anki Card Link 插件兼容的 Obsidian Markdown 卡片，收录单行／多行正反面、单选、多选、填空和多段填空区域。格式依据插件 1.6.9；它不是 Obsidian 插件本体，也不会连接或修改 Anki。
+用于查阅和编写 Anki Card Link 插件兼容的 Obsidian Markdown 卡片，收录单行／多行正反面、单选、多选、填空和多段填空区域。格式依据插件 1.7.0。Skill 不会连接或修改 Anki。
+
+**升级提示**　多张填空笔记之间改用独占一行的 `---`，上下留空行。同步前请替换旧版单行 HTML 分隔注释。仍使用插件 1.6.9 时请保留 Skill 1.0.0。
 
 ## 选择 Agent 和安装位置
 
@@ -42,7 +44,7 @@ pwsh -NoProfile -File ./scripts/install.ps1 -SkillsDir $skillsDir
 
 ### 手动安装或使用其他 Agent
 
-[下载 1.0.0 ZIP](https://github.com/wangruobing-dev/AnkiCardLink-Skill/archive/refs/tags/v1.0.0.zip) 并解压，将 `skills/ankicardlink` 整个文件夹复制到表中对应的根目录。其他支持 Agent Skills 的工具按其文档选择技能根目录。无需复制仓库外层目录或运行脚本。
+[下载 1.1.0 ZIP](https://github.com/wangruobing-dev/AnkiCardLink-Skill/archive/refs/tags/v1.1.0.zip) 并解压，将 `skills/ankicardlink` 整个文件夹复制到表中对应的根目录。其他支持 Agent Skills 的工具按其文档选择技能根目录。无需复制仓库外层目录或运行脚本。
 
 若工具不支持技能发现，可上传 [SKILL.md](skills/ankicardlink/SKILL.md) 或粘贴其内容，在当前对话中要求“请按这份规范整理下面的卡片”。新对话可能需要重新提供文件。
 
@@ -84,7 +86,7 @@ Java 源文件的扩展名是什么？【B】
 | 只读检查 | 检查 ankicardlink 有没有新版本，列出变化。 |
 | 更新当前副本 | 把当前 Agent 的 ankicardlink 更新到最新正式版。 |
 
-Skill 按 GitHub Release 标签独立编号，例如 `v1.0.0`。插件版本 1.6.9 仅表示制卡格式的适配依据。日常使用不联网检查。检查更新需要网络，执行更新还需要文件读写权限。Agent 按 [技能指引](skills/ankicardlink/SKILL.md#对话触发更新) 比较版本，只有发现更高正式版才备份、安装和校验。新开对话后可再次查询版本。
+Skill 按 GitHub Release 标签独立编号，例如 `v1.1.0`。插件版本 1.7.0 仅表示制卡格式的适配依据。日常使用不联网检查。检查更新需要网络，执行更新还需要文件读写权限。Agent 按 [技能指引](skills/ankicardlink/SKILL.md#对话触发更新) 比较版本，只有发现更高正式版才备份、安装和校验。新开对话后可再次查询版本。
 
 ### Git 安装（跟踪分支，可能包含未发布改动）
 
